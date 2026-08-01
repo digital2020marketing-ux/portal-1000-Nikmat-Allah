@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  /* Natural Tones Neutral Scale (#F9F8F6 background, #E5E2D9 borders, #2C2C2C text) */
+  --color-slate-50: #F9F8F6;
+  --color-slate-100: #F2F0EB;
+  --color-slate-200: #E5E2D9;
+  --color-slate-300: #D6D1C4;
+  --color-slate-400: #8C7A6B;
+  --color-slate-500: #6B6B6B;
+  --color-slate-600: #54504A;
+  --color-slate-700: #3D3A35;
+  --color-slate-800: #2C2C2C;
+  --color-slate-900: #222222;
+  --color-slate-950: #1A1D1A;
+
+  /* Primary Sage Green Accent (#4A5D4E) */
+  --color-emerald-50: #F3F5F3;
+  --color-emerald-100: #E3E8E4;
+  --color-emerald-200: #C8D1CA;
+  --color-emerald-300: #A4B3A7;
+  --color-emerald-400: #788D7D;
+  --color-emerald-500: #4A5D4E;
+  --color-emerald-600: #3D4D41;
+  --color-emerald-700: #323F35;
+  --color-emerald-800: #2B352E;
+  --color-emerald-900: #232B25;
+  --color-emerald-950: #141916;
+
+  /* Secondary Terracotta & Taupe Accents (#D4A373 & #8C7A6B) */
+  --color-teal-50: #FCFAF7;
+  --color-teal-100: #F7F2EB;
+  --color-teal-200: #EDE2D1;
+  --color-teal-300: #DFCDB3;
+  --color-teal-400: #D4A373;
+  --color-teal-500: #C5915E;
+  --color-teal-600: #B57A48;
+  --color-teal-700: #8C7A6B;
+  --color-teal-800: #736457;
+  --color-teal-900: #3A322C;
+  --color-teal-950: #211C19;
+
+  /* Map purple/indigo/cyan/blue to Natural Earthy Tones */
+  --color-purple-50: #FCFAF7;
+  --color-purple-100: #F7F2EB;
+  --color-purple-200: #EDE2D1;
+  --color-purple-300: #DFCDB3;
+  --color-purple-400: #D4A373;
+  --color-purple-500: #8C7A6B;
+  --color-purple-600: #736457;
+  --color-purple-700: #5E5147;
+  --color-purple-800: #3A322C;
+  --color-purple-900: #2C2C2C;
+
+  --color-indigo-50: #F3F5F3;
+  --color-indigo-100: #E3E8E4;
+  --color-indigo-200: #C8D1CA;
+  --color-indigo-300: #A4B3A7;
+  --color-indigo-400: #788D7D;
+  --color-indigo-500: #4A5D4E;
+  --color-indigo-600: #3D4D41;
+  --color-indigo-700: #323F35;
+  --color-indigo-800: #2B352E;
+  --color-indigo-900: #232B25;
+
+  --color-cyan-50: #FCFAF7;
+  --color-cyan-100: #F7F2EB;
+  --color-cyan-200: #EDE2D1;
+  --color-cyan-300: #DFCDB3;
+  --color-cyan-400: #D4A373;
+  --color-cyan-500: #8C7A6B;
+  --color-cyan-600: #736457;
+  --color-cyan-700: #5E5147;
+  --color-cyan-800: #3A322C;
+  --color-cyan-900: #2C2C2C;
+
+  --color-blue-500: #8C7A6B;
+  --color-blue-600: #736457;
+
+  --color-amber-50: #FCFAF7;
+  --color-amber-100: #F7F2EB;
+  --color-amber-200: #EDE2D1;
+  --color-amber-300: #DFCDB3;
+  --color-amber-400: #D4A373;
+  --color-amber-500: #C5915E;
+  --color-amber-600: #B57A48;
+  --color-amber-700: #8C7A6B;
+  --color-amber-800: #736457;
+  --color-amber-900: #3A322C;
+
+  --color-orange-500: #D4A373;
+  --color-orange-600: #C5915E;
+}
+
+body {
+  background-color: #F9F8F6;
+  color: #2C2C2C;
+}
+
+@layer utilities {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+
+  .scale-101 {
+    transform: scale(1.01);
+  }
+  .scale-102 {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slideDown {
+  animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+

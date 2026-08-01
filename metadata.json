@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix: Remix: Portal 1000 Nikmat Allah",
+  "description": "Website Interaktif \u0026 Eksplorasi Media Pembelajaran 1000 Nikmat Allah - Jurnal, Audio, Ebook, dan Muhasabah.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
