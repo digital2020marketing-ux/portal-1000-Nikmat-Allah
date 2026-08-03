@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { JournalEntry } from '../types/nikmat';
 import { getWorksheetTemplate } from '../data/worksheetData';
-import { X, Printer, Download, Loader2, Heart, User, CheckSquare, Moon, Check, Square } from 'lucide-react';
+import { X, Download, Loader2, Heart, User, CheckSquare, Moon, Check, Square } from 'lucide-react';
 import { toPng } from 'html-to-image';
 import { jsPDF } from 'jspdf';
 
@@ -170,11 +170,39 @@ export const WorksheetPrintModal: React.FC<WorksheetPrintModalProps> = ({ entry,
   const printRef = useRef<HTMLDivElement>(null);
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
 
-  const data = entry.worksheetData;
-  if (!data) return null;
+  const rawData = entry.worksheetData;
+  const chapterId = rawData?.chapterId || entry.chapterId || 1;
+  const chapterTitle = rawData?.chapterTitle || entry.chapterTitle || '';
+  const template = getWorksheetTemplate(chapterId, chapterTitle);
 
-  const chapterId = data.chapterId || entry.chapterId || 1;
-  const template = getWorksheetTemplate(chapterId, data.chapterTitle || entry.chapterTitle || '');
+  // Helper to parse reflection lines if worksheetData fields are empty
+  const reflectionLines = (entry.reflection || '')
+    .split('\n')
+    .map(s => s.replace(/^[0-[#\d.\s)]+/, '').trim())
+    .filter(Boolean);
+
+  const chTitle = chapterTitle || template.title || `Bab ${chapterId}`;
+
+  const data = {
+    name: rawData?.name?.trim() || 'Abdan Syakura',
+    dateStr: rawData?.dateStr?.trim() || entry.date || new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
+    mood: rawData?.mood || 'Bahagia',
+    nikmat1: rawData?.nikmat1?.trim() || reflectionLines[0] || `Saya bersyukur kepada Allah atas karunia ${chTitle.toLowerCase()} hari ini, karena membawa kedamaian dan keberkahan dalam hidup.`,
+    nikmat2: rawData?.nikmat2?.trim() || reflectionLines[1] || `Diberikan kemudahan oleh Allah untuk merasakan dan memanfaatkan nikmat ${chTitle.toLowerCase()} dengan sebaik-baiknya.`,
+    nikmat3: rawData?.nikmat3?.trim() || reflectionLines[2] || `Menyadari betapa besarnya kasih sayang Allah melalui nikmat ini, sehingga hati tergerak untuk lebih pandai bersyukur.`,
+    muhasabahQ1: rawData?.muhasabahQ1 || template.q1,
+    muhasabahA1: rawData?.muhasabahA1?.trim() || `Dalam merenungi nikmat ini, saya menyadari bahwa iman dan rasa syukur harus senantiasa dijaga dan ditingkatkan.`,
+    muhasabahQ2: rawData?.muhasabahQ2 || template.q2,
+    muhasabahA2: rawData?.muhasabahA2?.trim() || `Berusaha istiqamah menjaga ibadah, shalat diawal waktu, dan terus belajar memperbaiki diri.`,
+    muhasabahQ3: rawData?.muhasabahQ3 || template.q3,
+    muhasabahA3: rawData?.muhasabahA3?.trim() || `Berpikir dengan jernih sebelum bertindak serta berusaha bijak dan empati dalam berinteraksi.`,
+    ibadah: rawData?.ibadah?.trim() || `Menjaga shalat fardhu awal waktu dan meluangkan waktu tadabbur Al-Qur'an harian.`,
+    akhlak: rawData?.akhlak?.trim() || `Menjaga tutur kata agar senantiasa santun, jujur, serta berprasangka baik kepada sesama.`,
+    kebaikan: rawData?.kebaikan?.trim() || `Rutin bersedekah, membantu sesama, dan menebar keberkahan bagi keluarga dan masyarakat.`,
+    status: rawData?.status || 'Sedang dibiasakan',
+    doa: rawData?.doa?.trim() || template.doaPrompt || `Ya Allah, limpahkanlah keberkahan atas nikmat ${chTitle.toLowerCase()} ini. Jadikanlah hamba pribadi yang senantiasa pandai bersyukur, taat beribadah, dan bermanfaat bagi sesama. Aamiin.`,
+    quote: rawData?.quote || template.quote,
+  };
 
   const handleDownloadPdf = async () => {
     if (!printRef.current) return;
@@ -258,14 +286,6 @@ export const WorksheetPrintModal: React.FC<WorksheetPrintModalProps> = ({ entry,
                   <span>Unduh PDF A4</span>
                 </>
               )}
-            </button>
-            <button
-              type="button"
-              onClick={handlePrint}
-              title="Cetak Langsung via Browser"
-              className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl transition-all"
-            >
-              <Printer className="w-4 h-4" />
             </button>
             <button
               type="button"
@@ -461,29 +481,41 @@ export const WorksheetPrintModal: React.FC<WorksheetPrintModalProps> = ({ entry,
                       <span>3. TINDAKAN SYUKUR SAYA</span>
                     </div>
 
-                    <div className="space-y-2.5 text-xs">
+                    <div className="space-y-2 text-xs">
                       <div>
                         <span className="font-bold text-slate-950 block mb-0.5">
-                          {template.act1Prompt || 'Satu tindakan nyata yang akan saya lakukan:'}
+                          • {template.act1Prompt || '1. Ibadah yang akan saya tingkatkan:'}
                         </span>
-                        <div className="min-h-[30px] border-b border-dotted border-slate-500 pb-0.5 text-slate-950 font-bold leading-snug">
-                          {data.ibadah || data.akhlak || data.kebaikan || '........................................................................................................................'}
+                        <div className="min-h-[22px] border-b border-dotted border-slate-500 pb-0.5 text-slate-950 font-bold leading-snug">
+                          {data.ibadah}
                         </div>
                       </div>
 
                       <div>
                         <span className="font-bold text-slate-950 block mb-0.5">
-                          Saya akan melakukannya pada:
+                          • {template.act2Prompt || '2. Akhlak yang akan saya perbaiki:'}
                         </span>
-                        <div className="flex items-center gap-2 border-b border-dotted border-slate-500 pb-0.5">
+                        <div className="min-h-[22px] border-b border-dotted border-slate-500 pb-0.5 text-slate-950 font-bold leading-snug">
+                          {data.akhlak}
+                        </div>
+                      </div>
+
+                      <div>
+                        <span className="font-bold text-slate-950 block mb-0.5">
+                          • {template.act3Prompt || '3. Kebaikan yang akan saya lakukan:'}
+                        </span>
+                        <div className="min-h-[22px] border-b border-dotted border-slate-500 pb-0.5 text-slate-950 font-bold leading-snug">
+                          {data.kebaikan}
+                        </div>
+                      </div>
+
+                      <div className="pt-0.5">
+                        <div className="flex items-center gap-2 border-b border-dotted border-slate-500 pb-0.5 mb-1.5">
                           <span className="font-semibold text-slate-800">Hari/Tanggal:</span>
                           <span className="font-bold text-slate-950">
-                            {data.dateStr || entry.date || '................................................'}
+                            {data.dateStr}
                           </span>
                         </div>
-                      </div>
-
-                      <div className="pt-1">
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                           {statuses.map((s) => {
                             const isChecked = data.status === s;

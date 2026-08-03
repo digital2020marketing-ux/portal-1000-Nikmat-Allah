@@ -585,33 +585,83 @@ export const JournalSection: React.FC<JournalSectionProps> = ({
     const tpl = getWorksheetTemplate(currentCh.id, currentCh.title);
     const currentDateStr = wsDate || new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
     
+    // Check if user has entered anything in the form
+    const hasUserInput = Boolean(
+      nikmat1.trim() || nikmat2.trim() || nikmat3.trim() ||
+      muhasabahA1.trim() || muhasabahA2.trim() || muhasabahA3.trim() ||
+      ibadah.trim() || akhlak.trim() || kebaikan.trim() || doa.trim()
+    );
+
+    let finalNikmat1 = nikmat1.trim();
+    let finalNikmat2 = nikmat2.trim();
+    let finalNikmat3 = nikmat3.trim();
+    let finalA1 = muhasabahA1.trim();
+    let finalA2 = muhasabahA2.trim();
+    let finalA3 = muhasabahA3.trim();
+    let finalIbadah = ibadah.trim();
+    let finalAkhlak = akhlak.trim();
+    let finalKebaikan = kebaikan.trim();
+    let finalDoa = doa.trim();
+    let finalName = wsName.trim() || 'Abdan Syakura';
+    let finalMood = wsMood || 'Bahagia';
+
+    if (!hasUserInput) {
+      const chTitle = currentCh.title || `Bab #${currentCh.id}`;
+      finalNikmat1 = `Saya bersyukur kepada Allah atas karunia ${chTitle.toLowerCase()} hari ini, karena membawa kedamaian dan ketenangan dalam hati saya.`;
+      finalNikmat2 = `Diberikan kemudahan dan kesempatan oleh Allah untuk merasakan serta memanfaatkan nikmat ${chTitle.toLowerCase()} ini secara positif.`;
+      finalNikmat3 = `Menyadari betapa besarnya nikmat ini, sehingga mendorong saya untuk selalu bersyukur dan tidak mengeluh.`;
+      
+      finalA1 = `Merenungi pertanyaan ini, saya menyadari pentingnya menjaga rasa syukur atas nikmat ${chTitle.toLowerCase()} setiap saat.`;
+      finalA2 = `Berusaha istiqamah menjaga shalat 5 waktu di awal waktu, memperbanyak doa, dan tilawah Al-Qur'an.`;
+      finalA3 = `Menjaga sikap dan lisan, berhati-hati sebelum bertindak, serta berusaha bijak dalam mengambil keputusan.`;
+      
+      finalIbadah = `Menjaga shalat fardhu tepat waktu dan rutin membaca Al-Qur'an harian.`;
+      finalAkhlak = `Menjaga sikap santun, jujur, dan memperlakukan sesama dengan penuh kelembutan.`;
+      finalKebaikan = `Bersedekah, membantu anggota keluarga, dan menebar keberkahan di lingkungan sekitar.`;
+      finalDoa = tpl.doaPrompt || `Ya Allah, limpahkanlah keberkahan atas nikmat ${chTitle}. Jadikanlah hamba pribadi yang senantiasa pandai bersyukur. Aamiin.`;
+
+      // Also set form state so the user sees filled values in form
+      setNikmat1(finalNikmat1);
+      setNikmat2(finalNikmat2);
+      setNikmat3(finalNikmat3);
+      setMuhasabahA1(finalA1);
+      setMuhasabahA2(finalA2);
+      setMuhasabahA3(finalA3);
+      setIbadah(finalIbadah);
+      setAkhlak(finalAkhlak);
+      setKebaikan(finalKebaikan);
+      setDoa(finalDoa);
+      setWsName(finalName);
+      setWsMood(finalMood);
+    }
+
     const dummyEntry: JournalEntry = {
-      id: 'manual-blank-' + Date.now(),
+      id: 'manual-preview-' + Date.now(),
       date: currentDateStr,
       chapterId: currentCh.id,
       chapterTitle: currentCh.title,
       title: `Worksheet Bab ${currentCh.id}: ${currentCh.title}`,
-      reflection: '',
+      reflection: `${finalNikmat1}\n${finalNikmat2}\n${finalNikmat3}`,
       gratitudeRating: 5,
-      tags: ['Worksheet', 'Manual'],
+      tags: ['Worksheet', 'Pratinjau'],
       worksheetData: {
-        name: wsName || 'Abdan Syakura',
+        name: finalName,
         dateStr: currentDateStr,
-        mood: wsMood || 'Bahagia',
-        nikmat1: nikmat1 || '',
-        nikmat2: nikmat2 || '',
-        nikmat3: nikmat3 || '',
+        mood: finalMood,
+        nikmat1: finalNikmat1,
+        nikmat2: finalNikmat2,
+        nikmat3: finalNikmat3,
         muhasabahQ1: tpl.q1,
-        muhasabahA1: muhasabahA1 || '',
+        muhasabahA1: finalA1,
         muhasabahQ2: tpl.q2,
-        muhasabahA2: muhasabahA2 || '',
+        muhasabahA2: finalA2,
         muhasabahQ3: tpl.q3,
-        muhasabahA3: muhasabahA3 || '',
-        ibadah: ibadah || '',
-        akhlak: akhlak || '',
-        kebaikan: kebaikan || '',
+        muhasabahA3: finalA3,
+        ibadah: finalIbadah,
+        akhlak: finalAkhlak,
+        kebaikan: finalKebaikan,
         status: status || 'Sedang dibiasakan',
-        doa: doa || '',
+        doa: finalDoa,
         quote: tpl.quote,
       }
     };
