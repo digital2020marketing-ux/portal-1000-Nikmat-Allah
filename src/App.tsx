@@ -19,7 +19,7 @@ import { CHAPTERS } from './data/nikmatData';
 import { Moon, Sun, Heart, BookOpen, Sparkles, Headphones, PenTool } from 'lucide-react';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('katalog');
+  const [activeTab, setActiveTab] = useState<ActiveTab>('beranda');
   const [progress, setProgress] = useState<UserProgress>(getProgress());
   const [journals, setJournals] = useState<JournalEntry[]>(getJournals());
   const [searchTerm, setSearchTerm] = useState('');
