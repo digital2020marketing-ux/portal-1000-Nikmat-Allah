@@ -184,6 +184,7 @@ export const WorksheetPrintModal: React.FC<WorksheetPrintModalProps> = ({ entry,
   const chTitle = chapterTitle || template.title || `Bab ${chapterId}`;
 
   const data = {
+    chapterTitle: chTitle,
     name: rawData?.name?.trim() || 'Abdan Syakura',
     dateStr: rawData?.dateStr?.trim() || entry.date || new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
     mood: rawData?.mood || 'Bahagia',

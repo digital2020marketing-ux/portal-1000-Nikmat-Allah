@@ -45,6 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => setIsDrawerOpen(true)}
                 className="flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm shadow-md shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer shrink-0"
                 title="Buka Menu Navigasi Satu Kolom Dropdown"
+                aria-label="Buka Menu Navigasi"
               >
                 <LayoutList className="w-4 h-4 shrink-0 text-amber-300" />
                 <span className="inline font-bold tracking-wide">Menu Dropdown</span>
@@ -63,6 +64,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <div className="relative">
                 <input
                   type="text"
+                  aria-label="Cari bab atau materi"
                   placeholder="Cari bab, nikmat, atau kata kunci (cth: Shalat, Keluarga)..."
                   value={searchTerm}
                   onChange={(e) => {
@@ -77,6 +79,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {searchTerm && (
                   <button
                     onClick={() => onSearchChange('')}
+                    aria-label="Hapus pencarian"
                     className="absolute right-3 top-2 text-xs font-bold text-slate-400 hover:text-slate-600"
                   >
                     ✕
@@ -92,6 +95,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => setShowMobileSearch(!showMobileSearch)}
                 className="md:hidden flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all active:scale-95 shrink-0 cursor-pointer"
                 title="Cari"
+                aria-label="Tombol cari bab"
               >
                 {showMobileSearch ? <X className="w-4 h-4 text-rose-500" /> : <Search className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />}
               </button>
@@ -100,6 +104,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={onOpenProgress}
                 className="flex items-center gap-1 sm:gap-1.5 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/40 dark:to-orange-950/40 border border-amber-200 dark:border-amber-800/60 hover:border-amber-300 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-amber-800 dark:text-amber-300 transition-all shadow-xs active:scale-95 shrink-0 cursor-pointer"
                 title="Streak Belajar"
+                aria-label={`Streak belajar ${progress.streakDays} hari`}
               >
                 <Flame className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-orange-500 fill-orange-500 animate-pulse shrink-0" />
                 <span>{progress.streakDays} Hari</span>
@@ -109,6 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={onOpenProgress}
                 className="hidden lg:flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-700 dark:text-slate-300 transition-all active:scale-95 shrink-0 cursor-pointer"
                 title="Eksplorasi Bab"
+                aria-label={`Eksplorasi ${completionPercentage}% selesai`}
               >
                 <Award className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span>{completionPercentage}% ({progress.completedChapters.length}/50)</span>
@@ -118,6 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={onOpenApiKeyModal}
                 className="hidden sm:flex items-center gap-1 sm:gap-1.5 bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/70 dark:hover:bg-amber-900/90 border border-amber-300 dark:border-amber-700/80 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold text-amber-900 dark:text-amber-200 transition-all shadow-xs active:scale-95 shrink-0 cursor-pointer"
                 title="API Key Gemini"
+                aria-label="Pengaturan API Key Gemini"
               >
                 <Key className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                 <span>API Key</span>
@@ -133,6 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <input
                   type="text"
                   autoFocus
+                  aria-label="Cari bab di ponsel"
                   placeholder="Cari bab atau nikmat (cth: shalat, rezeki)..."
                   value={searchTerm}
                   onChange={(e) => {
@@ -147,6 +155,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {searchTerm && (
                   <button
                     onClick={() => onSearchChange('')}
+                    aria-label="Hapus teks pencarian"
                     className="absolute right-3 top-2.5 text-xs font-bold text-slate-400 hover:text-slate-600"
                   >
                     ✕
@@ -163,6 +172,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         onClick={() => setIsDrawerOpen(true)}
         className="fixed left-4 bottom-6 z-30 bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl hover:shadow-2xl rounded-full p-3 sm:px-4 sm:py-3 flex items-center gap-2 transition-all active:scale-95 border border-emerald-400/40 cursor-pointer animate-bounce sm:animate-none group"
         title="Buka Menu Navigasi Kiri"
+        aria-label="Buka Menu Navigasi Kiri"
       >
         <Menu className="w-5 h-5 group-hover:rotate-90 transition-transform" />
         <span className="hidden sm:inline text-xs font-bold tracking-wider uppercase">Menu Kiri</span>
@@ -175,6 +185,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div 
             className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity cursor-pointer"
             onClick={() => setIsDrawerOpen(false)}
+            aria-label="Tutup Menu"
           />
 
           {/* Left Drawer Panel */}
@@ -191,6 +202,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
                 <button
                   onClick={() => setIsDrawerOpen(false)}
+                  aria-label="Tutup menu navigasi"
                   className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-all cursor-pointer"
                 >
                   <X className="w-4 h-4" />
