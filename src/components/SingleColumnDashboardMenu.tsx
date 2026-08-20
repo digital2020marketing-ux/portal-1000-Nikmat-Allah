@@ -1,10 +1,7 @@
 import React from 'react';
 import { ActiveTab, UserProgress } from '../types/nikmat';
 import { CHAPTERS } from '../data/nikmatData';
-import { 
-  ChevronRight, 
-  Award
-} from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 interface SingleColumnDashboardMenuProps {
   activeTab: ActiveTab;
@@ -101,29 +98,12 @@ export const SingleColumnDashboardMenu: React.FC<SingleColumnDashboardMenuProps>
               </div>
 
               <div className="shrink-0 flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold text-xs">
-                <span>Langsung</span>
+                <span>Buka Akses</span>
                 <ChevronRight className="w-4 h-4" />
               </div>
             </button>
           );
         })}
-
-        {/* Progress Report Button */}
-        <button
-          onClick={() => {
-            if (onOpenProgress) onOpenProgress();
-            if (onCloseDrawer) onCloseDrawer();
-          }}
-          className="w-full p-3.5 flex items-center justify-between text-left text-xs sm:text-sm font-bold bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 hover:bg-amber-100/80 transition-all cursor-pointer"
-        >
-          <div className="flex items-center gap-3 min-w-0 pr-2">
-            <span className="text-base leading-none shrink-0">📊</span>
-            <span className="truncate">Progress & Streak ({progress.completedChapters.length}/50 Bab)</span>
-          </div>
-          <div className="shrink-0 flex items-center gap-1 text-amber-700 dark:text-amber-400 font-bold text-xs">
-            <Award className="w-4 h-4" />
-          </div>
-        </button>
       </div>
 
     </div>
